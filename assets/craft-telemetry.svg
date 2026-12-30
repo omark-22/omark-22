@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" role="img" aria-label="Crime-Lab and Backstage Console — Stack, Oscilloscope, and Showtime Notes">
+  <title>Crime-Lab &amp; Backstage Console</title>
+  <defs>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', Menlo, monospace; }
+      @keyframes cursorBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes waveShift {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-44px); }
+      }
+      @keyframes glintStar {
+        0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.3; }
+        50% { transform: scale(1.1) rotate(18deg); opacity: 1; }
+      }
+      .term-cursor { animation: cursorBlink 1.1s steps(1) infinite; }
+      .osc-wave { animation: waveShift 2.2s linear infinite; }
+      .star-glint { transform-origin: 798px 92px; animation: glintStar 3s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+
+    <radialGradient id="labBg" cx="18%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#3A080A"/>
+      <stop offset="44%" stop-color="#1D0507"/>
+      <stop offset="100%" stop-color="#060203"/>
+    </radialGradient>
+
+    <radialGradient id="labBleed" cx="16%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#FF2414" stop-opacity="0.36"/>
+      <stop offset="60%" stop-color="#B81414" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#060203" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="labVig" cx="50%" cy="50%" r="68%">
+      <stop offset="56%" stop-color="#060203" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060203" stop-opacity="0.93"/>
+    </radialGradient>
+
+    <filter id="labBloom" x="-45%" y="-60%" width="190%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="labScan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#060203" fill-opacity="0.22"/>
+    </pattern>
+
+    <filter id="labGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g"><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+
+    <clipPath id="labClip"><rect x="1" y="1" width="858" height="288" rx="8"/></clipPath>
+    <clipPath id="oscClip"><rect x="34" y="84" width="164" height="122" rx="4"/></clipPath>
+  </defs>
+
+  <rect width="860" height="290" rx="8" fill="#060203"/>
+
+  <g clip-path="url(#labClip)">
+    <rect width="860" height="290" fill="url(#labBg)"/>
+    <rect width="860" height="290" fill="url(#labBleed)"/>
+
+    <!-- Top Crime-Lab Console Strip -->
+    <text x="34" y="34" class="mono" font-size="10.5" fill="#FF2414" letter-spacing="2.2">DARKROOM // CRIME-LAB &amp; BACKSTAGE CONSOLE</text>
+    <text x="826" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#9E968A" letter-spacing="1.8">LAB SPEC 02</text>
+    <line x1="34" y1="48" x2="826" y2="48" stroke="#3A080A" stroke-width="1"/>
+
+    <!-- Left: Red-Lit Oscilloscope & HUD Crosshair -->
+    <g>
+      <rect x="34" y="84" width="164" height="122" rx="4" fill="#060203" stroke="#B81414" stroke-width="1.2"/>
+      <!-- HUD grid lines -->
+      <g stroke="#3A080A" stroke-width="0.7">
+        <line x1="34" y1="145" x2="198" y2="145"/>
+        <line x1="116" y1="84" x2="116" y2="206"/>
+        <line x1="75" y1="84" x2="75" y2="206" stroke-dasharray="2 4"/>
+        <line x1="157" y1="84" x2="157" y2="206" stroke-dasharray="2 4"/>
+      </g>
+      <!-- Animated Waveform -->
+      <g clip-path="url(#oscClip)">
+        <g class="osc-wave" fill="none">
+          <path d="M 20,145 L 42,145 L 48,118 L 54,174 L 60,132 L 66,145 L 86,145 L 92,110 L 98,180 L 104,132 L 110,145 L 130,145 L 136,118 L 142,174 L 148,132 L 154,145 L 174,145 L 180,110 L 186,180 L 192,132 L 198,145 L 218,145 L 224,118 L 230,174 L 236,145" stroke="#FF2414" stroke-width="2.4" filter="url(#labBloom)"/>
+          <path d="M 20,145 L 42,145 L 48,118 L 54,174 L 60,132 L 66,145 L 86,145 L 92,110 L 98,180 L 104,132 L 110,145 L 130,145 L 136,118 L 142,174 L 148,132 L 154,145 L 174,145 L 180,110 L 186,180 L 192,132 L 198,145 L 218,145 L 224,118 L 230,174 L 236,145" stroke="#FFE2D6" stroke-width="0.9"/>
+        </g>
+      </g>
+      <text x="34" y="226" class="mono" font-size="9.5" fill="#9E968A" letter-spacing="1.4">FREQ // 22.04 HZ</text>
+      <text x="198" y="226" text-anchor="end" class="mono" font-size="9.5" fill="#FF2414" letter-spacing="1.2">ACTIVE</text>
+    </g>
+
+    <!-- Center: Razor Neo-Red Filament Stack Bars -->
+    <g>
+      <text x="232" y="88" class="mono" font-size="10" fill="#9E968A" letter-spacing="2">PRIMARY INSTRUMENTS</text>
+
+      <!-- JAVA -->
+      <text x="232" y="120" class="mono" font-weight="700" font-size="15" fill="#EDE4D8">JAVA</text>
+      <text x="494" y="120" text-anchor="end" class="mono" font-size="11" fill="#9E968A">OOP · Refactoring</text>
+      <rect x="232" y="128" width="262" height="5" fill="#1D0507"/>
+      <line x1="232" y1="130.5" x2="450" y2="130.5" stroke="#FF2414" stroke-width="4" filter="url(#labBloom)"/>
+      <line x1="232" y1="130.5" x2="450" y2="130.5" stroke="#FFE2D6" stroke-width="1"/>
+
+      <!-- JAVASCRIPT -->
+      <text x="232" y="164" class="mono" font-weight="700" font-size="15" fill="#EDE4D8">JAVASCRIPT</text>
+      <text x="494" y="164" text-anchor="end" class="mono" font-size="11" fill="#9E968A">Interactive Web</text>
+      <rect x="232" y="172" width="262" height="5" fill="#1D0507"/>
+      <line x1="232" y1="174.5" x2="424" y2="174.5" stroke="#FF2414" stroke-width="4" filter="url(#labBloom)"/>
+      <line x1="232" y1="174.5" x2="424" y2="174.5" stroke="#FFE2D6" stroke-width="1"/>
+
+      <!-- GIT & CLI -->
+      <text x="232" y="208" class="mono" font-weight="700" font-size="15" fill="#EDE4D8">GIT &amp; CLI</text>
+      <text x="494" y="208" text-anchor="end" class="mono" font-size="11" fill="#9E968A">Workflow · Discipline</text>
+      <rect x="232" y="216" width="262" height="5" fill="#1D0507"/>
+      <line x1="232" y1="218.5" x2="392" y2="218.5" stroke="#B81414" stroke-width="4"/>
+      <line x1="232" y1="218.5" x2="392" y2="218.5" stroke="#FF2414" stroke-width="1" opacity="0.8"/>
+    </g>
+
+    <!-- Right: Crooked Tape-Pinned Showtime / System Notes Slate -->
+    <g transform="translate(526, 74) rotate(1.3)">
+      <rect x="0" y="0" width="298" height="176" rx="4" fill="#0B0304" stroke="#B81414" stroke-width="1.2"/>
+      <rect x="0" y="0" width="298" height="26" fill="#1D0507"/>
+      <!-- Crooked masking tape strips -->
+      <rect x="18" y="-9" width="46" height="14" transform="rotate(-14 41 -2)" fill="#3B312B" fill-opacity="0.84"/>
+      <rect x="234" y="-8" width="46" height="14" transform="rotate(11 257 -1)" fill="#3B312B" fill-opacity="0.84"/>
+
+      <text x="14" y="17" class="mono" font-size="10" fill="#FF2414" letter-spacing="1.8">SHOWTIME // SYSTEM NOTES</text>
+      <!-- Subtle Sequined Glint Star -->
+      <path class="star-glint" d="M 798,84 L 800,90 L 806,92 L 800,94 L 798,100 L 796,94 L 790,92 L 796,90 Z" transform="translate(-526, -74)" fill="#FFE2D6" filter="url(#labBloom)"/>
+
+      <text x="16" y="56" class="mono" font-size="11.5" fill="#9E968A">$ cat ethos.txt</text>
+      <text x="16" y="86" class="serif" font-style="italic" font-size="15.5" fill="#EDE4D8">
+        <tspan x="16" dy="0">Write code that reads clearly</tspan>
+        <tspan x="16" dy="23">at 2 AM — sharp under the</tspan>
+        <tspan x="16" dy="23">spotlight, built to last.</tspan>
+      </text>
+      <rect class="term-cursor" x="192" y="119" width="7" height="14" fill="#FF2414" filter="url(#labBloom)"/>
+    </g>
+
+    <line x1="635" y1="0" x2="634" y2="290" stroke="#FFE2D6" stroke-width="0.5" opacity="0.08"/>
+    <rect width="860" height="290" fill="url(#labScan)" pointer-events="none"/>
+    <rect width="860" height="290" fill="url(#labVig)" pointer-events="none"/>
+    <rect width="860" height="290" filter="url(#labGrain)" pointer-events="none"/>
+  </g>
+
+  <rect x="1" y="1" width="858" height="288" rx="8" fill="none" stroke="#3A080A" stroke-width="1.5"/>
+</svg>

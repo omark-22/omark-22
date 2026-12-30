@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="350" viewBox="0 0 420 350" role="img" aria-label="Case File 01: comp2042-20773851-CW — Neo-Gotham Rain Poster">
+  <title>Case File 01: comp2042-20773851-CW</title>
+  <defs>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', Menlo, monospace; }
+      @keyframes rain1 {
+        0% { transform: translate(16px, -70px); }
+        100% { transform: translate(-34px, 90px); }
+      }
+      @keyframes reticleLock {
+        0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+        50% { transform: scale(0.92) rotate(45deg); opacity: 0.5; }
+      }
+      .p1-rain { animation: rain1 1.25s linear infinite; }
+      .hud-reticle { transform-origin: 280px 104px; animation: reticleLock 8s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+
+    <radialGradient id="c1Bg" cx="65%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#3A080A"/>
+      <stop offset="46%" stop-color="#1D0507"/>
+      <stop offset="100%" stop-color="#060203"/>
+    </radialGradient>
+
+    <radialGradient id="c1Glow" cx="67%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#FF2414" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#B81414" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#060203" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="c1Vig" cx="50%" cy="50%" r="68%">
+      <stop offset="52%" stop-color="#060203" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060203" stop-opacity="0.94"/>
+    </radialGradient>
+
+    <filter id="c1Bloom" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="c1Scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#060203" fill-opacity="0.22"/>
+    </pattern>
+
+    <filter id="c1Grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g"><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+
+    <clipPath id="c1Clip"><rect x="1" y="1" width="418" height="348" rx="8"/></clipPath>
+  </defs>
+
+  <rect width="420" height="350" rx="8" fill="#060203"/>
+
+  <g clip-path="url(#c1Clip)">
+    <rect width="420" height="350" fill="url(#c1Bg)"/>
+    <rect width="420" height="350" fill="url(#c1Glow)"/>
+
+    <!-- Jagged Brutalist Diagonal Cut -->
+    <polygon points="0,188 420,96 420,126 0,218" fill="#060203" fill-opacity="0.72"/>
+    <line x1="0" y1="188" x2="420" y2="96" stroke="#B81414" stroke-width="1.3" opacity="0.8"/>
+
+    <!-- Giant Ghosted Case Number -->
+    <text x="16" y="214" class="serif" font-size="210" font-style="italic" fill="#3A080A" fill-opacity="0.34" letter-spacing="-10">01</text>
+
+    <!-- Neo-Gotham Isometric Architecture Core + HUD Reticle -->
+    <g>
+      <g stroke="#B81414" stroke-width="1.3" fill="#1D0507" fill-opacity="0.88">
+        <polygon points="280,68 338,98 280,128 222,98"/>
+        <polygon points="222,98 280,128 280,182 222,152"/>
+        <polygon points="338,98 280,128 280,182 338,152"/>
+      </g>
+      <g filter="url(#c1Bloom)">
+        <polygon points="280,44 314,62 280,80 246,62" fill="#3A080A" fill-opacity="0.7" stroke="#FF2414" stroke-width="2.2"/>
+      </g>
+      <polygon points="280,44 314,62 280,80 246,62" fill="none" stroke="#FFE2D6" stroke-width="0.9"/>
+
+      <!-- Batman Beyond Rotating HUD Target Reticle -->
+      <g class="hud-reticle" stroke="#FF2414" stroke-width="1.5" fill="none">
+        <circle cx="280" cy="104" r="56" stroke-dasharray="14 10"/>
+        <line x1="280" y1="36" x2="280" y2="48"/>
+        <line x1="280" y1="160" x2="280" y2="172"/>
+        <line x1="212" y1="104" x2="224" y2="104"/>
+        <line x1="336" y1="104" x2="348" y2="104"/>
+      </g>
+    </g>
+
+    <!-- Crooked Tape-Pinned Evidence Stamp -->
+    <g transform="translate(22, 22) rotate(-3)">
+      <rect x="34" y="-7" width="44" height="12" fill="#3B312B" fill-opacity="0.82"/>
+      <rect x="0" y="2" width="136" height="24" fill="#1D0507" stroke="#FF2414" stroke-width="1.2"/>
+      <text x="68" y="18" text-anchor="middle" class="mono" font-size="9.5" fill="#FF2414" letter-spacing="1.8">CASE // 01  ↗</text>
+    </g>
+
+    <!-- Slanted Brutalist Header -->
+    <g transform="skewX(-8)">
+      <text x="66" y="228" class="mono" font-weight="700" font-size="20" fill="#EDE4D8">comp2042-20773851-CW</text>
+    </g>
+    <line x1="28" y1="240" x2="165" y2="240" stroke="#FF2414" stroke-width="3" filter="url(#c1Bloom)"/>
+    <line x1="28" y1="240" x2="165" y2="240" stroke="#FFE2D6" stroke-width="1"/>
+
+    <text x="28" y="268" class="serif" font-style="italic" font-size="14.5" fill="#9E968A">
+      <tspan x="28" dy="0">Maintainable Java systems, clean</tspan>
+      <tspan x="28" dy="20">patterns, and structural discipline.</tspan>
+    </text>
+
+    <!-- Wet Specular Reflection & Evidence Strip -->
+    <line x1="28" y1="306" x2="392" y2="306" stroke="#3A080A" stroke-width="1"/>
+    <text x="28" y="324" class="mono" font-size="9.5" fill="#9E968A" letter-spacing="1.5">EVIDENCE: JAVA  ·  OOP  ·  MODULAR</text>
+    <line x1="40" y1="340" x2="210" y2="340" stroke="#B81414" stroke-width="1.5" opacity="0.45" filter="url(#c1Bloom)"/>
+
+    <!-- Diagonal Rain & Scratch -->
+    <g class="p1-rain" stroke="#FFE2D6" stroke-width="0.7" opacity="0.24">
+      <line x1="90" y1="10" x2="66" y2="75"/>
+      <line x1="215" y1="45" x2="190" y2="112"/>
+      <line x1="340" y1="25" x2="316" y2="95"/>
+      <line x1="150" y1="160" x2="126" y2="230"/>
+      <line x1="365" y1="185" x2="342" y2="255"/>
+    </g>
+    <line x1="312" y1="0" x2="311" y2="350" stroke="#FFE2D6" stroke-width="0.5" opacity="0.09"/>
+
+    <rect width="420" height="350" fill="url(#c1Scan)" pointer-events="none"/>
+    <rect width="420" height="350" fill="url(#c1Vig)" pointer-events="none"/>
+    <rect width="420" height="350" filter="url(#c1Grain)" pointer-events="none"/>
+  </g>
+
+  <rect x="1" y="1" width="418" height="348" rx="8" fill="none" stroke="#3A080A" stroke-width="1.5"/>
+</svg>
